@@ -8,6 +8,7 @@
 	font-size: var(--font-size);
 	--line-height-pad: 2;
 	--tab-size: 4;
+	--indent-size: 36px;
 }
 
 body {

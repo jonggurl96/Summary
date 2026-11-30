@@ -93,9 +93,9 @@
  * @property {string} parentId
  * @property {string} noteId
  * @property {BlockTypes} blockType
- * @property {number} position
  * @property {string} content
  * @property {number} order
+ * @property {number} [depth = 0]
  */
 
 /**

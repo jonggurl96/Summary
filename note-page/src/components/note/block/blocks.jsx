@@ -34,7 +34,7 @@ export default function NoteBlock(props) {
 	const editable = useEditModeStore(state => state.isEditable());
 
 	return (
-		<div ref={blockRef} className={styles.NoteBlock} onMouseOver={showHandle} onMouseLeave={() => setHoverOnBlock(false)}>
+		<div ref={blockRef} className={styles.NoteBlock} style={{ "--depth": data.depth }} onMouseOver={showHandle} onMouseLeave={() => setHoverOnBlock(false)}>
 			{/* 버튼 영역 */}
 			<div className={styles.HandleArea}>
 				<InsertBlockButton visible={hoverOnBlock && editable} />
@@ -50,7 +50,7 @@ export default function NoteBlock(props) {
 				{/*{BLOCK_TYPE === "H4" && <H4 editable={editable} focus={focus}>{children}</H4>}*/}
 				{/*{BLOCK_TYPE === "H5" && <H5 editable={editable} focus={focus}>{children}</H5>}*/}
 				{/*{BLOCK_TYPE === "H6" && <H6 editable={editable} focus={focus}>{children}</H6>}*/}
-				<TextBlock id={data.blockId} text={data.content} editable={editable} order={data.order} />
+				<TextBlock id={data.blockId} parent={data.parentId} text={data.content} />
 			</div>
 
 			{/* 답글 영역 */}
