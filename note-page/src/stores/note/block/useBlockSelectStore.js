@@ -16,7 +16,14 @@ export const useBlockSelectStore = create((set, get) => ({
 			set({ selectedBlocks: [...get().selectedBlocks.filter((_, index) => index !== idx)] });
 	},
 
+	/** @type {function(string[])} */
+	setSelection: blockIds => set({ selectedBlocks: blockIds }),
+
+	isSelected: blockId => get().selectedBlocks.includes(blockId),
+
 	/** @type {function(string|null)} */
 	focus: blockId => set({ focusBlock: blockId }),
+
+	escapeFocus: () => set({ selectedBlocks: [get().focusBlock], focusBlock: null }),
 
 }));

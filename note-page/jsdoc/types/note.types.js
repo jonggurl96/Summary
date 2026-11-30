@@ -80,6 +80,7 @@
  * @property {string} noteId
  * @property {string} title
  * @property {string[]} hashtags
+ * @property {number} readCnt
  * @property {string} createdBy
  * @property {Date} createdAt
  * @property {string} updatedBy

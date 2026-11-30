@@ -24,10 +24,11 @@ export async function getTestNote(_userId) {
  * @see samples.md
  */
 export async function getTestNoteData(noteId) {
-	return {
+	const details = {
 		noteId,
 		title    : '공지사항 테스트',
 		hashtags : JSON.parse('["공지사항", "테스트"]'),
+		readCnt  : 64,
 		createdBy: 'SYSTEM',
 		createdAt: new Date('2026-11-17 17:58:39'),
 		updatedBy: 'SYSTEM',
@@ -1258,6 +1259,10 @@ export async function getTestNoteData(noteId) {
 			depth    : 0
 		}]
 	};
+
+	details.blocks.sort((a, b) => a.order - b.order);
+
+	return details;
 }
 
 /**

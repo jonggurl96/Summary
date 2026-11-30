@@ -135,7 +135,3 @@
 	padding: 5px;
 	max-width: 100%;
 }
-
-.note-content-area > div {
-	background-color: var(--surface);
-}

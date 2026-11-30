@@ -1,24 +1,22 @@
-import { imgSrc }                  from "api/asset/route/img";
-import clsx                        from "clsx";
-import styles                      from 'components/note/block/blocks.module.css';
-import { TextBlock }               from "components/note/block/text/text";
-import React, { useRef, useState } from 'react';
-import { useEditModeStore }        from "stores/note/edit-mode/useEditModeStore";
+import { useDraggable }        from "@dnd-kit/react";
+import { imgSrc }              from "api/asset/route/img";
+import clsx                    from "clsx";
+import styles                  from 'components/note/block/blocks.module.css';
+import { TextBlock }           from "components/note/block/text/text";
+import React, { useState }     from 'react';
+import { useBlockSelectStore } from "stores/note/block/useBlockSelectStore";
+import { useEditModeStore }    from "stores/note/edit-mode/useEditModeStore";
 
 /**
  *
  * @param props
- * @param props.index {number}
  * @param props.data {NoteBlock}
- * @param props.setData {function(NoteBlock)}
  */
-export default function NoteBlock(props) {
+export function NoteBlock(props) {
 
 	const {
-		index, data, setData
+		data
 	} = props;
-
-	const blockRef = useRef(null);
 
 	const BLOCK_TYPE = data.blockType.toUpperCase();
 
@@ -33,12 +31,16 @@ export default function NoteBlock(props) {
 
 	const editable = useEditModeStore(state => state.isEditable());
 
+	const { ref: blockRef, handleRef } = useDraggable({ id: data.blockId });
+
+	const isSelected = useBlockSelectStore(state => state.isSelected(data.blockId));
+
 	return (
 		<div ref={blockRef} className={styles.NoteBlock} style={{ "--depth": data.depth }} onMouseOver={showHandle} onMouseLeave={() => setHoverOnBlock(false)}>
 			{/* 버튼 영역 */}
 			<div className={styles.HandleArea}>
 				<InsertBlockButton visible={hoverOnBlock && editable} />
-				<BlockHandle visible={hoverOnBlock && editable} onClick={() => {}} />
+				<BlockHandle ref={handleRef} visible={hoverOnBlock && editable} onClick={() => {}} />
 			</div>
 
 			{/* 블록 영역 */}
@@ -50,7 +52,7 @@ export default function NoteBlock(props) {
 				{/*{BLOCK_TYPE === "H4" && <H4 editable={editable} focus={focus}>{children}</H4>}*/}
 				{/*{BLOCK_TYPE === "H5" && <H5 editable={editable} focus={focus}>{children}</H5>}*/}
 				{/*{BLOCK_TYPE === "H6" && <H6 editable={editable} focus={focus}>{children}</H6>}*/}
-				<TextBlock id={data.blockId} parent={data.parentId} text={data.content} />
+				<TextBlock id={data.blockId} parent={data.parentId} order={data.order} text={data.content} />
 			</div>
 
 			{/* 답글 영역 */}
@@ -59,6 +61,10 @@ export default function NoteBlock(props) {
 				                            style={{ backgroundImage: `url(${imgSrc("/balloons/balloon_plus_i.svg")})` }}
 				                            title="댓글"></div>}
 			</div>
+
+			{/* mask */}
+			{isSelected && <div className={styles.BlockMask}></div>}
+
 		</div>
 	);
 }
@@ -71,9 +77,9 @@ function InsertBlockButton({ visible, ...rest }) {
 	);
 }
 
-function BlockHandle({ visible, onClick, ...rest }) {
+function BlockHandle({ ref, visible, onClick, ...rest }) {
 	return (
-		<div className={styles.BlockButtonWrapper} onClick={onClick} {...rest}>
+		<div ref={ref} className={styles.BlockButtonWrapper} onClick={onClick} {...rest}>
 			{visible && <div className={styles.BlockButton} style={{ backgroundImage: `url(${imgSrc("/menu/hv-23.svg")})` }}></div>}
 		</div>
 	);

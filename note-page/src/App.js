@@ -2,7 +2,7 @@ import './App.css';
 import { imgSrc }                                   from "api/asset/route/img";
 import Accordion                                    from "components/accordion/Accordion";
 import { ErrorIconMessage }                         from "components/message/with-icon";
-import NoteBlock                                    from "components/note/block/blocks";
+import { NoteContents }                             from "components/note/contents/contents";
 import { CaptionTable, TableTd, TableTh, TableTr }  from "components/table/table";
 import AppContainer                                 from "components/template/container/AppContainer";
 import AppFooter                                    from "components/template/footer/AppFooter";
@@ -91,15 +91,6 @@ export default function App() {
 		if(!noteData && noteDetail)
 			setNoteData(noteDetail);
 	}, [noteData, noteDetail]);
-
-	const editNoteData = useCallback((i, editBlock) => {
-		setNoteData({
-			...noteData,
-			updatedAt: new Date(),
-			updatedBy: userId,
-			blocks   : noteData.blocks.map((block, idx) => idx === i ? editBlock : block)
-		});
-	}, [noteData, userId]);
 
 	const {
 		isIdle   : commandLoadIdle,
@@ -193,12 +184,7 @@ export default function App() {
 
 							{/* 노트 내용 영역 */}
 							<div ref={noteContentRef} className="note-content-area">
-								{noteDetailLoading || !noteData && <span>로딩중</span>}
-								{loadNoteDetailError && <span>에러</span>}
-								{noteDetailLoaded && noteData && noteData.blocks.map((block, index) => (
-									<NoteBlock key={block.blockId}
-									           index={index} data={block} setData={editBlock => editNoteData(index, editBlock)} />
-								))}
+								<NoteContents noteData={noteData} />
 							</div>
 
 						</div>
@@ -224,7 +210,7 @@ export default function App() {
 									<TableTh text="조회권한"></TableTh>
 									<TableTd text="조회가능"></TableTd>
 									<TableTh text="조회수"></TableTh>
-									<TableTd text="64"></TableTd>
+									<TableTd text={noteData?.readCnt}></TableTd>
 								</TableTr>
 							</CaptionTable>
 						</Accordion>

@@ -7,16 +7,15 @@ import { useBlockSelectStore } from "stores/note/block/useBlockSelectStore";
  * @param props
  * @param props.id {string}
  * @param [props.parent] {string}
+ * @param props.order {number}
  * @param props.text {string}
  * @param props.style {React.CSSProperties}
  * @returns {React.JSX.Element}
  * @constructor
  */
-export function TextBlock({ id, parent, text, style }) {
+export function TextBlock({ id, parent, order, text, style }) {
 
-	const focusBlock = useBlockSelectStore(state => state.focusBlock);
-
-	const focus = useBlockSelectStore(state => state.focus);
+	const { focusBlock, focus } = useBlockSelectStore();
 
 	const isFocused = focusBlock === id;
 
@@ -25,8 +24,10 @@ export function TextBlock({ id, parent, text, style }) {
 	return (
 		<div data-block-id={id}
 		     data-parent={parent}
-		     className={clsx(styles.TextBlock, enablePlaceholder && styles.TextBlockPlaceholder)}
+		     data-order={order}
+		     className={clsx(styles.TextBlock, "text-content-block", enablePlaceholder && styles.TextBlockPlaceholder)}
 		     style={style}
+		     onBlur={() => focus(null)}
 		     onClick={() => focus(id)}>
 			{text}
 		</div>
