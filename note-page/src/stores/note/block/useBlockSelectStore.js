@@ -5,19 +5,19 @@ export const useBlockSelectStore = create((set, get) => ({
 	focusBlock    : /** @type {string} */ null,
 
 	/** @type {function()} */
-	resetSelection: () => set({ selectedBlocks: [] }),
+	resetSelection: () => set({ selectedBlocks: [], focusBlock: null }),
 
 	/** @type {function(string)} */
 	addSelection: blockId => {
 		const idx = get().selectedBlocks.indexOf(blockId);
 		if(idx === -1)
-			set({ selectedBlocks: [...get().selectedBlocks, blockId] });
+			set({ selectedBlocks: [...get().selectedBlocks, blockId], focusBlock: null });
 		else
-			set({ selectedBlocks: [...get().selectedBlocks.filter((_, index) => index !== idx)] });
+			set({ selectedBlocks: [...get().selectedBlocks.filter((_, index) => index !== idx)], focusBlock: null });
 	},
 
 	/** @type {function(string[])} */
-	setSelection: blockIds => set({ selectedBlocks: blockIds }),
+	setSelection: blockIds => set({ selectedBlocks: blockIds, focusBlock: null }),
 
 	isSelected: blockId => get().selectedBlocks.includes(blockId),
 

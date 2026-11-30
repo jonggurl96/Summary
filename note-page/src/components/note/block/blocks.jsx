@@ -56,7 +56,7 @@ export function NoteBlock(props) {
 			</div>
 
 			{/* 답글 영역 */}
-			<div className={styles.CommentButtonArea} onMouseOver={() => setHoverOnCommentArea(true)} onMouseLeave={() => setHoverOnCommentArea(false)}>
+			<div className={styles.CommentButtonArea} onMouseOver={() => setHoverOnCommentArea(true)} onMouseLeave={() => setHoverOnCommentArea(false)} tabIndex={-1}>
 				{hoverOnCommentArea && <div className={clsx(styles.BlockButton, styles.BlockButtonWrapper)}
 				                            style={{ backgroundImage: `url(${imgSrc("/balloons/balloon_plus_i.svg")})` }}
 				                            title="댓글"></div>}
@@ -71,7 +71,7 @@ export function NoteBlock(props) {
 
 function InsertBlockButton({ visible, ...rest }) {
 	return (
-		<div className={styles.BlockButtonWrapper} {...rest}>
+		<div className={styles.BlockButtonWrapper} {...rest} tabIndex={-1}>
 			{visible && <div className={styles.BlockButton} style={{ backgroundImage: `url(${imgSrc("/plus/plus_i.svg")})` }}></div>}
 		</div>
 	);
@@ -79,7 +79,7 @@ function InsertBlockButton({ visible, ...rest }) {
 
 function BlockHandle({ ref, visible, onClick, ...rest }) {
 	return (
-		<div ref={ref} className={styles.BlockButtonWrapper} onClick={onClick} {...rest}>
+		<div ref={ref} className={styles.BlockButtonWrapper} onClick={onClick} tabIndex={-1} {...rest}>
 			{visible && <div className={styles.BlockButton} style={{ backgroundImage: `url(${imgSrc("/menu/hv-23.svg")})` }}></div>}
 		</div>
 	);
