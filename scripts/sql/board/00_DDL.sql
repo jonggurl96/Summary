@@ -32,8 +32,8 @@ COMMENT ON COLUMN folders.updated_at IS '수정일시';
 -- 사용자 노트 테이블
 CREATE TABLE IF NOT EXISTS notes
 (
-	note_id VARCHAR(20)
-		PRIMARY KEY,
+	note_id UUID
+		PRIMARY KEY DEFAULT gen_random_uuid(),
 	folder VARCHAR(20),
 	title VARCHAR(100) NOT NULL,
 	hashtags JSON NOT NULL DEFAULT '[]',
@@ -85,10 +85,10 @@ COMMENT ON COLUMN note_block_types.inline IS '인라인 블럭 여부';
 -- 사용자 노트 블럭 테이블
 CREATE TABLE IF NOT EXISTS note_blocks
 (
-	block_id VARCHAR(20)
-		PRIMARY KEY,
+	block_id UUID
+		PRIMARY KEY DEFAULT gen_random_uuid(),
 	parent_id VARCHAR(20),
-	note_id VARCHAR(20),
+	note_id UUID,
 	block_type VARCHAR(20),
 	position SMALLINT NOT NULL DEFAULT 1,
 	content TEXT,
