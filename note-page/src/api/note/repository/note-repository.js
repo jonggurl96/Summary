@@ -293,7 +293,7 @@ export async function getTestNoteData(noteId) {
 			parentId : 'BLOCK_0025',
 			noteId,
 			blockType: 'code'.toUpperCase(),
-			content  : '           노트 블럭 영역',
+			content  : '           노트 블록 영역',
 			order    : Number("0033"),
 			depth    : 1
 		}, {
@@ -325,7 +325,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'h2'.toUpperCase(),
-			content  : '블럭',
+			content  : '블록',
 			order    : Number("0037"),
 			depth    : 0
 		}, {
@@ -693,7 +693,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'ul'.toUpperCase(),
-			content  : '- `+`로 시작하는 경우 접는 블럭을 만들 수 있음.',
+			content  : '- `+`로 시작하는 경우 접는 블록을 만들 수 있음.',
 			order    : Number("0083"),
 			depth    : 0
 		}, {
@@ -701,7 +701,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'ul'.toUpperCase(),
-			content  : '- 접는 영역은 들여쓰기 된 블럭으로 만듦.',
+			content  : '- 접는 영역은 들여쓰기 된 블록으로 만듦.',
 			order    : Number("0084"),
 			depth    : 0
 		}, {
@@ -773,7 +773,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'ul'.toUpperCase(),
-			content  : '- GitHub이나 obsidian과 같은 스타일의 블럭을 생성하며, `>`의 개수만큼 중첩되어 표시한다.',
+			content  : '- GitHub이나 obsidian과 같은 스타일의 블록을 생성하며, `>`의 개수만큼 중첩되어 표시한다.',
 			order    : Number("0093"),
 			depth    : 0
 		}, {
@@ -837,7 +837,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'ul'.toUpperCase(),
-			content  : '- 블럭의 좌측에 이모지를 추가하고 `강조`와 다르게 중첩할 수 없음.',
+			content  : '- 블록의 좌측에 이모지를 추가하고 `강조`와 다르게 중첩할 수 없음.',
 			order    : Number("0101"),
 			depth    : 0
 		}, {
@@ -1045,7 +1045,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'ul'.toUpperCase(),
-			content  : '- 블럭의 높이는 다른 블럭의 절반 크기로 지정.',
+			content  : '- 블록의 높이는 다른 블록의 절반 크기로 지정.',
 			order    : Number("0127"),
 			depth    : 0
 		}, {
@@ -1061,7 +1061,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'h3'.toUpperCase(),
-			content  : '코드블럭',
+			content  : '코드블록',
 			order    : Number("0129"),
 			depth    : 0
 		}, {
@@ -1109,7 +1109,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'ul'.toUpperCase(),
-			content  : '- 블럭 생성 후 우측 상단에 작성할 언어를 선택할 수 있는 기능이 존재.',
+			content  : '- 블록 생성 후 우측 상단에 작성할 언어를 선택할 수 있는 기능이 존재.',
 			order    : Number("0135"),
 			depth    : 0
 		}, {
@@ -1125,7 +1125,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'h2'.toUpperCase(),
-			content  : '텍스트 수정을 위한 인라인블럭',
+			content  : '텍스트 수정을 위한 인라인블록',
 			order    : Number("0137"),
 			depth    : 0
 		}, {
@@ -1141,7 +1141,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'text'.toUpperCase(),
-			content  : '블럭 식별자와 시작 인덱스(include), 종료 인덱스(exclude)를 복합 기본키로 지정. `[시작, 종료)`',
+			content  : '블록 식별자와 시작 인덱스(include), 종료 인덱스(exclude)를 복합 기본키로 지정. `[시작, 종료)`',
 			order    : Number("0139"),
 			depth    : 0
 		}, {
@@ -1189,7 +1189,7 @@ export async function getTestNoteData(noteId) {
 			parentId : null,
 			noteId,
 			blockType: 'text'.toUpperCase(),
-			content  : '기본 제공 블럭과 텍스트 스타일은 언제든 수정사항 반영이 가능하도록 DB에 TailwindCSS 클래스 명으로 칼럼 하나에 저장.',
+			content  : '기본 제공 블록과 텍스트 스타일은 언제든 수정사항 반영이 가능하도록 DB에 TailwindCSS 클래스 명으로 칼럼 하나에 저장.',
 			order    : Number("0145"),
 			depth    : 0
 		}, {
@@ -1378,7 +1378,7 @@ export async function getTestNoteBlockCommands() {
 		commandKr      : '구분선'
 	}, {
 		blockType      : 'code'.toUpperCase(),
-		typeDescription: '코드 블럭',
+		typeDescription: '코드 블록',
 		shortcut       : '```',
 		shortcutSample : '```',
 		commandEn      : 'code',

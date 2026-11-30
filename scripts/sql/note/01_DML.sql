@@ -8,7 +8,7 @@ VALUES (0, '보기'),
 INSERT INTO folders (folder_id, folder_nm)
 VALUES ('ROOT', '/');
 
--- 노트 블럭 타입 추가
+-- 노트 블록 타입 추가
 -- notion, obsidian을 합친 노트가 될 수 있도록.
 INSERT INTO note_block_types (block_type, type_description, shortcut, shortcut_sample, command_en, command_kr)
 VALUES ('text', '일반 텍스트'),
@@ -27,6 +27,6 @@ VALUES ('text', '일반 텍스트'),
        ('tab', '들여쓰기', '\t', 'tab', 'tab', '들여쓰기'),
        ('table', '표', '||', '||', 'table', '표'),
        ('hr', '구분선', '---', '---', 'horizontal-line', '구분선'),
-       ('code', '코드 블럭', '```', '```', 'code', '코드');
+       ('code', '코드 블록', '```', '```', 'code', '코드');
 
 

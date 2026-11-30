@@ -41,7 +41,7 @@ export default function NoteBlock(props) {
 				<BlockHandle visible={hoverOnBlock && editable} onClick={() => {}} />
 			</div>
 
-			{/* 블럭 영역 */}
+			{/* 블록 영역 */}
 			<div className={styles.BlockWrapper}>
 				{/*{BLOCK_TYPE === "TEXT" && <TextBlock id={id} text={children.toString()} editable={editable} focus={focus} />}*/}
 				{/*{BLOCK_TYPE === "H1" && <H1 editable={editable} focus={focus}>{children}</H1>}*/}

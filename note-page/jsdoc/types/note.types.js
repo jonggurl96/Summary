@@ -41,24 +41,24 @@
 
 /**
  * @typedef {"TEXT"|"H1"|"H2"|"H3"|"H4"|"H5"|"H6"|"OL"|"UL"|"TD"|"ACCORDION"|"EMPH"|"COUT"|"INDENT"|"TABLE"|"HR"|"CODE"|"INLINE"} BlockTypes
- * - TEXT: 일반 텍스트 블럭
- * - H1: 제목 수준1 블럭
- * - H2: 제목 수준2 블럭
- * - H3: 제목 수준3 블럭
- * - H4: 제목 수준4 블럭
- * - H5: 제목 수준5 블럭
- * - H6: 제목 수준6 블럭
- * - OL: 순서있는 목록 블럭
- * - UL: 순서없는 목록 블럭
+ * - TEXT: 일반 텍스트 블록
+ * - H1: 제목 수준1 블록
+ * - H2: 제목 수준2 블록
+ * - H3: 제목 수준3 블록
+ * - H4: 제목 수준4 블록
+ * - H5: 제목 수준5 블록
+ * - H6: 제목 수준6 블록
+ * - OL: 순서있는 목록 블록
+ * - UL: 순서없는 목록 블록
  * - TD: 할 일 목록 블
- * - ACCORDION: 아코디언 블럭
- * - EMPH: 강조 블럭
- * - COUT: 콜아웃 블럭
- * - INDENT: 들여쓰기 블럭
- * - TABLE: 표 블럭
- * - HR: 수평선 블럭
- * - CODE: 코드 블럭
- * - INLINE: 인라인 블럭
+ * - ACCORDION: 아코디언 블록
+ * - EMPH: 강조 블록
+ * - COUT: 콜아웃 블록
+ * - INDENT: 들여쓰기 블록
+ * - TABLE: 표 블록
+ * - HR: 수평선 블록
+ * - CODE: 코드 블록
+ * - INLINE: 인라인 블록
  */
 
 /**
@@ -100,8 +100,8 @@
 
 /**
  * @typedef {Object} BlockCommand
- * @property {BlockTypes} blockType 노트 블럭 타입 식별자
- * @property {string} typeDescription 노트 블럭 타입 설명
+ * @property {BlockTypes} blockType 노트 블록 타입 식별자
+ * @property {string} typeDescription 노트 블록 타입 설명
  * @property {string} shortcut 단축키
  * @property {string} shortcutSample 단축키 예시
  * @property {string} commandEn 영문 명령어

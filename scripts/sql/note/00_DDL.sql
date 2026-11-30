@@ -55,7 +55,7 @@ COMMENT ON COLUMN notes.folder IS '노트 위치 폴더';
 COMMENT ON COLUMN notes.title IS '노트 제목';
 COMMENT ON COLUMN notes.hashtags IS '해시태그';
 
--- 사용자 노트 블럭 타입 테이블
+-- 사용자 노트 블록 타입 테이블
 CREATE TABLE IF NOT EXISTS note_block_types
 (
 	block_type VARCHAR(20)
@@ -72,17 +72,17 @@ CREATE TABLE IF NOT EXISTS note_block_types
 ALTER TABLE note_block_types
 	OWNER TO portfolio;
 
-COMMENT ON TABLE note_block_types IS '사용자 노트 블럭 타입 테이블';
-COMMENT ON COLUMN note_block_types.block_type IS '노트 블럭 타입 식별자';
-COMMENT ON COLUMN note_block_types.type_description IS '노트 블럭 타입 설명';
+COMMENT ON TABLE note_block_types IS '사용자 노트 블록 타입 테이블';
+COMMENT ON COLUMN note_block_types.block_type IS '노트 블록 타입 식별자';
+COMMENT ON COLUMN note_block_types.type_description IS '노트 블록 타입 설명';
 COMMENT ON COLUMN note_block_types.shortcut IS '단축키';
 COMMENT ON COLUMN note_block_types.shortcut_sample IS '단축키 예시';
 COMMENT ON COLUMN note_block_types.auto_closing_id IS '자동 닫기 식별자';
 COMMENT ON COLUMN note_block_types.command_en IS '영문 명령어';
 COMMENT ON COLUMN note_block_types.command_kr IS '한글 명령어';
-COMMENT ON COLUMN note_block_types.inline IS '인라인 블럭 여부';
+COMMENT ON COLUMN note_block_types.inline IS '인라인 블록 여부';
 
--- 사용자 노트 블럭 테이블
+-- 사용자 노트 블록 테이블
 CREATE TABLE IF NOT EXISTS note_blocks
 (
 	block_id UUID
@@ -107,15 +107,15 @@ CREATE TABLE IF NOT EXISTS note_blocks
 ALTER TABLE note_blocks
 	OWNER TO portfolio;
 
-COMMENT ON TABLE note_blocks IS '노트 블럭 테이블';
-COMMENT ON COLUMN note_blocks.block_id IS '블럭 식별자';
-COMMENT ON COLUMN note_blocks.parent_id IS '부모 블럭 식별자';
+COMMENT ON TABLE note_blocks IS '노트 블록 테이블';
+COMMENT ON COLUMN note_blocks.block_id IS '블록 식별자';
+COMMENT ON COLUMN note_blocks.parent_id IS '부모 블록 식별자';
 COMMENT ON COLUMN note_blocks.note_id IS '노트 식별자';
-COMMENT ON COLUMN note_blocks.block_type IS '노트 블럭 타입';
-COMMENT ON COLUMN note_blocks.position IS '노트 블럭 줄 번호';
-COMMENT ON COLUMN note_blocks.content IS '노트 블럭 내용';
+COMMENT ON COLUMN note_blocks.block_type IS '노트 블록 타입';
+COMMENT ON COLUMN note_blocks.position IS '노트 블록 줄 번호';
+COMMENT ON COLUMN note_blocks.content IS '노트 블록 내용';
 
--- 사용자 노트 블럭 속성 테이블
+-- 사용자 노트 블록 속성 테이블
 CREATE TABLE IF NOT EXISTS note_block_attrs
 (
 	block_id VARCHAR(20)
@@ -134,12 +134,12 @@ CREATE TABLE IF NOT EXISTS note_block_attrs
 ALTER TABLE note_block_attrs
 	OWNER TO portfolio;
 
-COMMENT ON TABLE note_block_attrs IS '사용자 노트 블럭 속성 테이블';
-COMMENT ON COLUMN note_block_attrs.block_id IS '사용자 노트 블럭 식별자(PK, FK)';
-COMMENT ON COLUMN note_block_attrs.sort IS '블럭정렬(left, right, center)';
+COMMENT ON TABLE note_block_attrs IS '사용자 노트 블록 속성 테이블';
+COMMENT ON COLUMN note_block_attrs.block_id IS '사용자 노트 블록 식별자(PK, FK)';
+COMMENT ON COLUMN note_block_attrs.sort IS '블록정렬(left, right, center)';
 COMMENT ON COLUMN note_block_attrs.font IS '폰트';
 COMMENT ON COLUMN note_block_attrs.text_color IS '글꼴 색상';
-COMMENT ON COLUMN note_block_attrs.bg_color IS '블럭 배경 색상';
+COMMENT ON COLUMN note_block_attrs.bg_color IS '블록 배경 색상';
 COMMENT ON COLUMN note_block_attrs.link IS '링크';
 
 -- 노트 편집모드

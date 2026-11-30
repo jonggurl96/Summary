@@ -11,7 +11,7 @@
 }
 
 .TextBlockPlaceholder:empty::before {
-	content: '/를 눌러 블럭을 삽입하세요.';
+	content: '/를 눌러 블록을 삽입하세요.';
 	color: var(--foreground-muted);
 }
 
