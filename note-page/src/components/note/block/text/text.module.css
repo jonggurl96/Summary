@@ -2,17 +2,16 @@
 	cursor: text;
 	background-color: transparent;
 	width: 100%;
-	height: 100%;
-	outline: none;
-	resize: none;
+	height: stretch;
+	position: relative;
+	z-index: 2;
+	white-space: pre-wrap;
+	user-select: text;
 	overflow-wrap: anywhere;
-	field-sizing: content;
 }
 
-.TextBlock::placeholder {
-	color: transparent;
-}
-
-.TextBlock:focus::placeholder {
+.TextBlockPlaceholder:empty::before {
+	content: '/를 눌러 블럭을 삽입하세요.';
 	color: var(--foreground-muted);
 }
+

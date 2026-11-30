@@ -3,7 +3,6 @@ import clsx                        from "clsx";
 import styles                      from 'components/note/block/blocks.module.css';
 import { TextBlock }               from "components/note/block/text/text";
 import React, { useRef, useState } from 'react';
-import { useBlockSelectStore }     from "stores/note/block/useBlockSelectStore";
 import { useEditModeStore }        from "stores/note/edit-mode/useEditModeStore";
 
 /**
@@ -31,12 +30,6 @@ export default function NoteBlock(props) {
 	};
 
 	const [hoverOnCommentArea, setHoverOnCommentArea] = useState(false);
-
-	const { focusBlock, selectedBlocks } = useBlockSelectStore();
-
-	const isSelected = selectedBlocks.includes(data.blockId);
-
-	const focused = data.blockId === focusBlock;
 
 	const editable = useEditModeStore(state => state.isEditable());
 

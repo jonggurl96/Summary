@@ -1,21 +1,22 @@
 import './App.css';
-import { imgSrc }                                  from "api/asset/route/img";
-import Accordion                                   from "components/accordion/Accordion";
-import { ErrorIconMessage }                        from "components/message/with-icon";
-import NoteBlock                                   from "components/note/block/blocks";
-import { CaptionTable, TableTd, TableTh, TableTr } from "components/table/table";
-import AppContainer                                from "components/template/container/AppContainer";
-import AppFooter                                   from "components/template/footer/AppFooter";
-import AppHeader                                   from "components/template/header/AppHeader";
-import AppLeftSide                                 from "components/template/side/AppLeftSide";
-import AppRightSide                                from "components/template/side/AppRightSide";
-import { Tree }                                    from "components/tree/Tree";
-import { useCallback, useEffect, useState }        from 'react';
-import { useBlockCommandStore }                    from "stores/note/block/useBlockCommandStore";
-import { useNoteDetailStore }                      from "stores/note/detail/useNoteDetailStore";
-import { useEditModeStore }                        from "stores/note/edit-mode/useEditModeStore";
-import { useDirectoryStore }                       from "stores/note/path/useDirectoryStore";
-import { useCommonStore }                          from "stores/useCommonStore";
+import { imgSrc }                                   from "api/asset/route/img";
+import Accordion                                    from "components/accordion/Accordion";
+import { ErrorIconMessage }                         from "components/message/with-icon";
+import NoteBlock                                    from "components/note/block/blocks";
+import { CaptionTable, TableTd, TableTh, TableTr }  from "components/table/table";
+import AppContainer                                 from "components/template/container/AppContainer";
+import AppFooter                                    from "components/template/footer/AppFooter";
+import AppHeader                                    from "components/template/header/AppHeader";
+import AppLeftSide                                  from "components/template/side/AppLeftSide";
+import AppRightSide                                 from "components/template/side/AppRightSide";
+import { Tree }                                     from "components/tree/Tree";
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useBlockCommandStore }                     from "stores/note/block/useBlockCommandStore";
+import { useBlockSelectStore }                      from "stores/note/block/useBlockSelectStore";
+import { useNoteDetailStore }                       from "stores/note/detail/useNoteDetailStore";
+import { useEditModeStore }                         from "stores/note/edit-mode/useEditModeStore";
+import { useDirectoryStore }                        from "stores/note/path/useDirectoryStore";
+import { useCommonStore }                           from "stores/useCommonStore";
 
 const SLIDE_LEFT_BUTTON_IMG_SRC = imgSrc("/arrows/first_arrow.svg");
 
@@ -110,6 +111,32 @@ export default function App() {
 
 	const findCommand = useBlockCommandStore(state => state.findCommand);
 
+	const focus = useBlockSelectStore(state => state.focus);
+
+	const noteContentRef = useRef(null);
+
+	// selection change event handler
+	const selectionChangeHandler = useCallback(() => {
+		const selection = window.getSelection();
+		if(!selection) {
+			focus(null);
+
+		}
+		if(noteContentRef.current.contains(selection.focusNode)) {
+			const element = selection.focusNode instanceof Element ? selection.focusNode : selection.focusNode?.parentElement;
+			const blockId = element?.closest("[data-block-id]").getAttribute('data-block-id');
+			focus(blockId);
+		}
+	}, [focus, noteContentRef]);
+
+	useEffect(() => {
+		if(!noteContentRef.current) return;
+		document.addEventListener('selectionchange', selectionChangeHandler);
+		return () => {
+			document.removeEventListener('selectionchange', selectionChangeHandler);
+		};
+	}, [selectionChangeHandler]);
+
 	return (
 		<AppContainer>
 			<AppHeader />
@@ -165,7 +192,7 @@ export default function App() {
 							</div>
 
 							{/* 노트 내용 영역 */}
-							<div className="note-content-area">
+							<div ref={noteContentRef} className="note-content-area">
 								{noteDetailLoading || !noteData && <span>로딩중</span>}
 								{loadNoteDetailError && <span>에러</span>}
 								{noteDetailLoaded && noteData && noteData.blocks.map((block, index) => (
