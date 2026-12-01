@@ -1,27 +1,59 @@
 import { create } from "zustand";
 
 export const useBlockSelectStore = create((set, get) => ({
-	selectedBlocks: /** @type {string[]} */ [],
-	focusBlock    : /** @type {string} */ null,
+	selectedBlockOrders: /** @type {number[]} */ [],
+	focusBlock         : /** @type {string} */ null,
+	selectedStartOrder : 1,
+	selectedEndOrder   : 1,
+	maximumOrder       : 1,
 
 	/** @type {function()} */
-	resetSelection: () => set({ selectedBlocks: [], focusBlock: null }),
+	resetSelection: () => set({ selectedBlockOrders: [], focusBlock: null, selectedStartOrder: 1, selectedEndOrder: 1 }),
 
-	/** @type {function(string)} */
-	addSelection: blockId => {
-		const idx = get().selectedBlocks.indexOf(blockId);
-		if(idx === -1)
-			set({ selectedBlocks: [...get().selectedBlocks, blockId], focusBlock: null });
-		else
-			set({ selectedBlocks: [...get().selectedBlocks.filter((_, index) => index !== idx)], focusBlock: null });
-	},
+	/** @type {function(number[], number, number)} */
+	setSelection: (orders, startOrder, endOrder) => set({
+		selectedBlockOrders: orders,
+		focusBlock         : null,
+		selectedStartOrder : startOrder,
+		selectedEndOrder   : endOrder
+	}),
 
-	/** @type {function(string[])} */
-	setSelection: blockIds => set({ selectedBlocks: blockIds, focusBlock: null }),
-
-	isSelected: blockId => get().selectedBlocks.includes(blockId),
+	/** @type {function(number): boolean} */
+	isSelected: order => get().selectedBlockOrders.includes(order),
 
 	/** @type {function(string|null)} */
-	focus: blockId => set({ focusBlock: blockId, selectedBlocks: [] }),
+	focus: blockId => set({ focusBlock: blockId, selectedBlockOrders: [], selectedStartOrder: 1, selectedEndOrder: 1 }),
+
+	/** @type {function("UP"|"DOWN")} */
+	changeSelection: (direction) => {
+		const startOrder = get().selectedStartOrder;
+		const endOrder = get().selectedEndOrder;
+		const maximumOrder = get().maximumOrder;
+
+		console.log(startOrder, endOrder, maximumOrder);
+
+		const lastOrder = direction === "UP" ? endOrder - 1 : endOrder + 1;
+		const sampledOrder = Math.min(Math.max(1, lastOrder), maximumOrder);
+
+		set({
+			selectedBlockOrders: Array.from({ length: Math.abs(sampledOrder - startOrder) + 1 }).map((_, i) => i + Math.min(sampledOrder, startOrder)),
+			selectedEndOrder   : sampledOrder,
+		});
+	},
+
+	/** @type {function(number)} */
+	expandSelection: order => {
+		const startOrder = Math.min(order, get().selectedStartOrder);
+		const endOrder = Math.max(order, get().selectedEndOrder);
+		set({
+			selectedBlockOrders: Array.from({ length: Math.abs(endOrder - startOrder) + 1 }).map((_, i) => i + Math.min(startOrder, endOrder)),
+			selectedStartOrder : startOrder,
+			selectedEndOrder   : endOrder,
+		});
+	},
+
+	selectedAnyBlocks: () => get().selectedBlockOrders.length > 0,
+
+	setMaximumOrder: maximumOrder => set({ maximumOrder }),
 
 }));

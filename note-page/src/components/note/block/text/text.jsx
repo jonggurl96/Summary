@@ -13,7 +13,9 @@ import { useBlockSelectStore } from "stores/note/block/useBlockSelectStore";
  * @returns {React.JSX.Element}
  * @constructor
  */
-export function TextBlock({ id, parent, order, text, style }) {
+export function TextBlock(props) {
+
+	const { id, parent, order, text, style } = props;
 
 	const { focusBlock, focus } = useBlockSelectStore();
 
@@ -25,7 +27,7 @@ export function TextBlock({ id, parent, order, text, style }) {
 		<div data-block-id={id}
 		     data-parent={parent}
 		     data-order={order}
-		     className={clsx(styles.TextBlock, "text-content-block", enablePlaceholder && styles.TextBlockPlaceholder)}
+		     className={clsx(styles.TextBlock, enablePlaceholder && styles.TextBlockPlaceholder)}
 		     style={style}
 		     onBlur={() => focus(null)}
 		     onClick={() => focus(id)}>

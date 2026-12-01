@@ -15,7 +15,7 @@ import { useEditModeStore }    from "stores/note/edit-mode/useEditModeStore";
 export function NoteBlock(props) {
 
 	const {
-		data
+		data, enableExpandSelection
 	} = props;
 
 	const BLOCK_TYPE = data.blockType.toUpperCase();
@@ -33,10 +33,21 @@ export function NoteBlock(props) {
 
 	const { ref: blockRef, handleRef } = useDraggable({ id: data.blockId });
 
-	const isSelected = useBlockSelectStore(state => state.isSelected(data.blockId));
+	const isSelected = useBlockSelectStore(state => state.isSelected(data.order));
+
+	const expandSelection = useBlockSelectStore(state => state.expandSelection);
+
+	/** @param e {MouseEvent<HTMLDivElement>} */
+	const expandHandler = e => {
+		if(!isSelected && enableExpandSelection) {
+			e.preventDefault();
+			e.stopPropagation();
+			expandSelection(data.order);
+		}
+	};
 
 	return (
-		<div ref={blockRef} className={styles.NoteBlock} style={{ "--depth": data.depth }} onMouseOver={showHandle} onMouseLeave={() => setHoverOnBlock(false)}>
+		<div ref={blockRef} className={styles.NoteBlock} style={{ "--depth": data.depth }} onMouseOver={showHandle} onMouseLeave={() => setHoverOnBlock(false)} onClickCapture={expandHandler}>
 			{/* 버튼 영역 */}
 			<div className={styles.HandleArea}>
 				<InsertBlockButton visible={hoverOnBlock && editable} />
@@ -52,7 +63,7 @@ export function NoteBlock(props) {
 				{/*{BLOCK_TYPE === "H4" && <H4 editable={editable} focus={focus}>{children}</H4>}*/}
 				{/*{BLOCK_TYPE === "H5" && <H5 editable={editable} focus={focus}>{children}</H5>}*/}
 				{/*{BLOCK_TYPE === "H6" && <H6 editable={editable} focus={focus}>{children}</H6>}*/}
-				<TextBlock id={data.blockId} parent={data.parentId} order={data.order} text={data.content} />
+				<TextBlock id={data.blockId} parent={data.parentId} order={data.order} text={data.content} style={{ userSelect: enableExpandSelection ? 'none' : 'text' }} />
 			</div>
 
 			{/* 답글 영역 */}

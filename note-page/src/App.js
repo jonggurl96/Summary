@@ -75,6 +75,8 @@ export default function App() {
 		dispatch : dispatchEditMode
 	} = useCommonStore(useEditModeStore);
 
+	const setMaximumOrder = useBlockSelectStore(state => state.setMaximumOrder);
+
 	useEffect(() => {
 		if(editModeIdle)
 			loadEditMode(userId);
@@ -88,9 +90,12 @@ export default function App() {
 	const [noteData, setNoteData] = useState(null);
 
 	useEffect(() => {
-		if(!noteData && noteDetail)
+		if(!noteData && noteDetail) {
 			setNoteData(noteDetail);
-	}, [noteData, noteDetail]);
+			setMaximumOrder(noteDetail.blocks.length);
+		}
+
+	}, [noteData, noteDetail, setMaximumOrder]);
 
 	const {
 		isIdle   : commandLoadIdle,
