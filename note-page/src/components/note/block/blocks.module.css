@@ -65,10 +65,12 @@
 .BlockWrapper {
 	flex: 1;
 	background-color: transparent;
+	height: stretch;
 	min-height: var(--block-wrapper-h);
 	display: flex;
-	padding-left: 2px;
+	padding: 0 10px;
 	align-items: center;
+	position: relative;
 }
 
 .BlockWrapper, .BlockWrapper * {

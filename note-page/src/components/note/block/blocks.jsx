@@ -64,6 +64,8 @@ export function NoteBlock(props) {
 				{/*{BLOCK_TYPE === "H5" && <H5 editable={editable} focus={focus}>{children}</H5>}*/}
 				{/*{BLOCK_TYPE === "H6" && <H6 editable={editable} focus={focus}>{children}</H6>}*/}
 				<TextBlock id={data.blockId} parent={data.parentId} order={data.order} text={data.content} style={{ userSelect: enableExpandSelection ? 'none' : 'text' }} />
+				{/* mask */}
+				{isSelected && <div className={styles.BlockMask}></div>}
 			</div>
 
 			{/* 답글 영역 */}
@@ -72,9 +74,6 @@ export function NoteBlock(props) {
 				                            style={{ backgroundImage: `url(${imgSrc("/balloons/balloon_plus_i.svg")})` }}
 				                            title="댓글"></div>}
 			</div>
-
-			{/* mask */}
-			{isSelected && <div className={styles.BlockMask}></div>}
 
 		</div>
 	);
