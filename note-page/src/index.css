@@ -23,39 +23,48 @@ code {
 
 /* variables */
 :root {
-	/* Warm white backgrounds and near-black text */
-	--foreground: #242424;
-	--foreground-muted: #595650;
-	--foreground-disabled: #7c7871;
+	/* Foreground */
+	--foreground: #1e2124;
+	--foreground-muted: #464c53;
+	--foreground-disabled: #8a949e;
 
-	--background: #faf8f3;
-	--surface: #fffdf9;
-	--surface-muted: #f1ede5;
+	/* Background */
+	--background: #f4f5f6;
+	--surface: #ffffff;
+	--surface-muted: #e6e8ea;
 
-	/* Sky blue controls with dark labels */
-	--button-color: #b4def5;
-	--button-text: #172b38;
-	--button-hover: #98d0ef;
-	--button-active: #7bc1e7;
-	--button-disabled: #e1edf3;
+	/* Button */
+	--button-color: #256ef4;
+	--button-text: #ffffff;
+	--button-hover: #0b50d0;
+	--button-active: #083891;
+	--button-disabled: #cdd1d5;
 
-	--border-color: #a8cfe3;
-	--border-subtle: #d3e5ee;
-	--border-strong: #5c9fc4;
+	/* Border */
+	--border-color: #b1b8be;
+	--border-subtle: #cdd1d5;
+	--border-strong: #58616a;
 
-	--shadow-color: rgb(66 119 150 / 16%);
+	/* Shadow */
+	--shadow-color: rgb(30 33 36 / 12%);
 	--shadow-xl: 0 0 20px var(--shadow-color);
 	--shadow-lg: 0 0 10px var(--shadow-color);
 	--shadow-md: 0 0 5px var(--shadow-color);
 	--shadow-sm: 0 0 2px var(--shadow-color);
 
-	--accent-color: #9ed3ef;
-	--accent-light: #e7f4fb;
-	--accent-dark: #286789;
-	--accent-hover: #82c6eb;
-	--accent-active: #65b5e0;
-	--accent-focus: #357fa8;
-	--focus-ring: 0 0 0 3px rgb(53 127 168 / 30%);
+	/* Accent */
+	--accent-color: #256ef4;
+	--accent-light: #ecf2fe;
+	--accent-dark: #083891;
+	--accent-hover: #0b50d0;
+	--accent-active: #083891;
+	--accent-focus: #256ef4;
+	--focus-ring: 0 0 0 4px var(--accent-focus);
+
+	/* Skeleton */
+	--skeleton-base: #e6e8ea;
+	--skeleton-highlight: #f4f5f6;
+	--skeleton-duration: 1.5s;
 
 	--tooltip-z: 1000;
 }
@@ -148,4 +157,26 @@ input[type="text"], textarea {
 pre {
 	white-space: pre-wrap;
 	word-break: break-word;
+}
+
+@keyframes skeleton_progress {
+	0% {background-position: 200% 0;}
+	100% {background-position: 0 0;}
+}
+
+div.skeleton {
+	width: 70%;
+	height: 50%;
+	/*box-shadow: var(--shadow-lg);*/
+
+	background: linear-gradient(
+		90deg,
+		#dce3eb 25%,
+		#f0f4f8 50%,
+		#dce3eb 75%
+	);
+
+	background-size: 200% 100%;
+	animation: skeleton_progress 1.5s linear infinite;
+
 }
