@@ -1,28 +1,40 @@
 import clsx                        from "clsx";
+import { ErrorIconMessage }        from "components/message/with-icon";
 import React, { useRef, useState } from 'react';
 import styles                      from "./table.module.css";
 
+/**
+ * @param props
+ * @param props.style {React.CSSProperties}
+ * @param props.children {string}
+ */
 export function TableTr({ style, children }) {
 	return <div className={styles.Tr} style={style}>{children}</div>;
 }
 
-export function TableTh({ style, text, children }) {
-	return <TableCell className={styles.Th} text={text} style={style}>{children}</TableCell>;
+export function TableTh({ style, children }) {
+	return <div className={styles.Th} style={style}>{children}</div>;
 }
 
-export function TableTd({ autoNewline, style, text, children }) {
-	return <TableCell className={clsx(styles.Td, autoNewline && 'auto-newline')} text={text} style={style}>{children}</TableCell>;
-}
-
-function TableCell({ className, style, text, children }) {
-	return <div className={className} style={style} title={text}>
-		<span>{text}</span>
-		{children}
-	</div>;
+/**
+ * @param props
+ * @param props.autoNewline {boolean}
+ * @param props.style {React.CSSProperties}
+ * @param props.loading {boolean}
+ * @param props.children {string|number}
+ */
+export function TableTd({ autoNewline, style, loading, children }) {
+	return (
+		<div className={clsx(styles.Td, autoNewline && 'auto-newline')} style={style}>
+			{loading ? (
+				<div className="skeleton"></div>
+			) : <span>{children}</span>}
+		</div>
+	);
 }
 
 /** Table Component with caption. */
-export function CaptionTable({ children }) {
+export function CaptionTable({ caption, contentError, children }) {
 
 	const tableRef = useRef(null);
 
@@ -37,8 +49,12 @@ export function CaptionTable({ children }) {
 
 	return (
 		<>
-			<div ref={tableRef} className={styles.Table} onMouseOver={showCaption} onMouseLeave={hideCaption}>{children}</div>
-			{captionInfo.show && <div className={styles.TableCaption}><span>테이블캡션</span></div>}
+			{contentError ? (
+				<ErrorIconMessage message="데이터를 가져오지 못했습니다." />
+			) : (
+				<div ref={tableRef} className={styles.Table} onMouseOver={showCaption} onMouseLeave={hideCaption}>{children}</div>
+			)}
+				{captionInfo.show && <div className={styles.TableCaption}><span>{caption}</span></div>}
 		</>
 	);
 }

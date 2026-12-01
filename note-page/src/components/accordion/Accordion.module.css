@@ -6,15 +6,24 @@
 }
 
 .AccordionHeader {
-	background-color: transparent;
-	border-bottom: 1px solid var(--border-strong);
+	background-color: var(--accordion-header);
+	border-bottom: 1px solid var(--accordion-border);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding-bottom: 10px;
-	border-radius: 0;
+	padding: 10px 0;
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
 	cursor: pointer;
 }
+
+.AccordionActiveHeader {
+	background-color: var(--accordion-active);
+}
+
+.AccordionHeader:hover {background-color: var(--accordion-hover);}
+
+.AccordionActiveHeader > h1 {color: var(--accordion-active-text);}
 
 .AccordionHeader > h1 {
 	padding-left: 10px;
@@ -26,7 +35,7 @@
 }
 
 .AccordionBody {
-	background-color: var(--accent-light);
+	background-color: var(--accordion-content);
 	border-top-left-radius: 0;
 	border-top-right-radius: 0;
 	padding: 10px;

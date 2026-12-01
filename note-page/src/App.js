@@ -3,7 +3,7 @@ import { imgSrc }                                   from "api/asset/route/img";
 import Accordion                                    from "components/accordion/Accordion";
 import { ErrorIconMessage }                         from "components/message/with-icon";
 import { NoteContents }                             from "components/note/contents/contents";
-import { CaptionTable, TableTd, TableTh, TableTr }  from "components/table/table";
+import { NoteMetadata }                             from "components/note/meta/note-meta";
 import AppContainer                                 from "components/template/container/AppContainer";
 import AppFooter                                    from "components/template/footer/AppFooter";
 import AppHeader                                    from "components/template/header/AppHeader";
@@ -165,7 +165,7 @@ export default function App() {
 							<div className="app-content-header">
 								<h1>노트 제목</h1>
 								<div className="app-content-meta">
-									{samplepath && <span>{samplepath}</span>}
+									{samplepath && <span className="app-content-breadcrumb">{samplepath}</span>}
 									<div className="note-editmode-area">
 										{editModeLoading && <span>로딩중</span>}
 										{editMode && (
@@ -189,6 +189,11 @@ export default function App() {
 
 							{/* 노트 내용 영역 */}
 							<div ref={noteContentRef} className="note-content-area">
+								<div className="note-content-area-back">
+									<div className="note-content-side"></div>
+									<div className="note-content-surface"></div>
+									<div className="note-content-side"></div>
+								</div>
 								<NoteContents noteData={noteData} />
 							</div>
 
@@ -198,26 +203,7 @@ export default function App() {
 					{/* 오른쪽 메타데이터 영역 */}
 					<AppRightSide>
 						<Accordion title="메타데이터">
-							<CaptionTable>
-								<TableTr>
-									<TableTh text="작성자"></TableTh>
-									<TableTd text={noteData?.createdBy}></TableTd>
-									<TableTh text="작성일시"></TableTh>
-									<TableTd autoNewline={true} text={noteData?.createdAt.toISOString()}></TableTd>
-								</TableTr>
-								<TableTr>
-									<TableTh text="수정자"></TableTh>
-									<TableTd text={noteData?.updatedBy}></TableTd>
-									<TableTh text="수정일시"></TableTh>
-									<TableTd autoNewline={true} text={noteData?.updatedAt.toISOString()}></TableTd>
-								</TableTr>
-								<TableTr>
-									<TableTh text="조회권한"></TableTh>
-									<TableTd text="조회가능"></TableTd>
-									<TableTh text="조회수"></TableTh>
-									<TableTd text={noteData?.readCnt}></TableTd>
-								</TableTr>
-							</CaptionTable>
+							<NoteMetadata />
 						</Accordion>
 						<Accordion title="목차"></Accordion>
 					</AppRightSide>

@@ -5,6 +5,6 @@
 }
 
 .test:hover {
-	background-color: var(--accent-light);
+	background-color: var(--accent-active);
 }
 

@@ -1,4 +1,4 @@
-import { imgSrc } from "../../api/asset/route/img";
+import { imgSrc } from "api/asset/route/img";
 import styles     from "./with-icon.module.css";
 
 /**

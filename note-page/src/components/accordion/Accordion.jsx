@@ -1,4 +1,5 @@
 import { imgSrc }                  from "api/asset/route/img";
+import clsx                        from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useState }         from 'react';
 import styles                      from './Accordion.module.css';
@@ -13,7 +14,7 @@ export default function Accordion({ title, children }) {
 
 	return (
 		<div className={styles.Accordion}>
-			<div className={styles.AccordionHeader} onClick={() => setFolded(!folded)}>
+			<div className={clsx(styles.AccordionHeader, !folded && styles.AccordionActiveHeader)} onClick={() => setFolded(!folded)}>
 				<h1>{title}</h1>
 				<img src={folded ? ACCORDION_DOWN : ACCORDION_UP} alt={folded ? "아코디언 열기" : "아코디언 닫기"} className={styles.AccordionArrow} />
 			</div>

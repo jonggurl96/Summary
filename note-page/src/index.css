@@ -62,11 +62,21 @@ code {
 	--focus-ring: 0 0 0 4px var(--accent-focus);
 
 	/* Skeleton */
-	--skeleton-base: #e6e8ea;
-	--skeleton-highlight: #f4f5f6;
+	--skeleton-base: #d8e5fd;
+	--skeleton-highlight: #ecf2fe;
 	--skeleton-duration: 1.5s;
 
+	/* Accordion */
+	--accordion-header: var(--surface); /* #ffffff */
+	--accordion-hover: var(--background); /* #f4f5f6 */
+	--accordion-active: var(--accent-light); /* #ecf2fe */
+	--accordion-content: var(--background); /* #f4f5f6 */
+	--accordion-border: var(--border-subtle); /* #cdd1d5 */
+	--accordion-text: var(--foreground); /* #1e2124 */
+	--accordion-active-text: var(--accent-color); /* #256ef4 */
+
 	--tooltip-z: 1000;
+	--background-hover: var(--accent-light);
 }
 
 * {
@@ -166,17 +176,17 @@ pre {
 
 div.skeleton {
 	width: 70%;
-	height: 50%;
-	/*box-shadow: var(--shadow-lg);*/
+	height: 0.8em;
+	box-shadow: var(--shadow-sm);
 
 	background: linear-gradient(
 		90deg,
-		#dce3eb 25%,
-		#f0f4f8 50%,
-		#dce3eb 75%
+		var(--skeleton-base) 25%,
+		var(--skeleton-highlight) 50%,
+		var(--skeleton-base) 75%
 	);
 
 	background-size: 200% 100%;
-	animation: skeleton_progress 1.5s linear infinite;
+	animation: skeleton_progress var(--skeleton-duration) linear infinite;
 
 }
