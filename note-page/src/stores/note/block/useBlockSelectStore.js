@@ -1,11 +1,12 @@
 import { create } from "zustand";
 
 export const useBlockSelectStore = create((set, get) => ({
-	selectedBlockOrders: /** @type {number[]} */ [],
-	focusBlock         : /** @type {string} */ null,
-	selectedStartOrder : 1,
-	selectedEndOrder   : 1,
-	maximumOrder       : 1,
+	selectedBlockOrders  : /** @type {number[]} */ [],
+	focusBlock           : /** @type {string} */ null,
+	selectedStartOrder   : 1,
+	selectedEndOrder     : 1,
+	maximumOrder         : 1,
+	enableExpandSelection: false,
 
 	/** @type {function()} */
 	resetSelection: () => set({ selectedBlockOrders: [], focusBlock: null, selectedStartOrder: 1, selectedEndOrder: 1 }),
@@ -55,5 +56,7 @@ export const useBlockSelectStore = create((set, get) => ({
 	selectedAnyBlocks: () => get().selectedBlockOrders.length > 0,
 
 	setMaximumOrder: maximumOrder => set({ maximumOrder }),
+
+	setEnableExpandSelection: enableExpandSelection => set({ enableExpandSelection }),
 
 }));

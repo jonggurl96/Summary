@@ -26,6 +26,10 @@
 	padding-left: calc(var(--depth) * var(--indent-size));
 }
 
+.HeaderNoteBlock {
+	margin-top: 2.4em;
+}
+
 .HandleArea {
 	display: flex;
 	justify-content: center;

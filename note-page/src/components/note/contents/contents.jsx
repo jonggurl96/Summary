@@ -1,9 +1,9 @@
-import { DragDropProvider }           from "@dnd-kit/react";
-import { NoteBlock }                  from "components/note/block/blocks";
-import React, { useEffect, useState } from 'react';
-import { useBlockSelectStore }        from "stores/note/block/useBlockSelectStore";
-import { useNoteDetailStore }         from "stores/note/detail/useNoteDetailStore";
-import { useCommonStore }             from "stores/useCommonStore";
+import { DragDropProvider }    from "@dnd-kit/react";
+import { NoteBlock }           from "components/note/block/blocks";
+import React, { useEffect }    from 'react';
+import { useBlockSelectStore } from "stores/note/block/useBlockSelectStore";
+import { useNoteDetailStore }  from "stores/note/detail/useNoteDetailStore";
+import { useCommonStore }      from "stores/useCommonStore";
 
 export function NoteContents() {
 
@@ -22,7 +22,7 @@ export function NoteContents() {
 
 	const selectedAnyBlocks = useBlockSelectStore(state => state.selectedAnyBlocks());
 
-	const [enableExpandSelection, setEnableExpandSelection] = useState(false);
+	const setEnableExpandSelection = useBlockSelectStore(state => state.setEnableExpandSelection);
 
 	const selectBlocks = () => {
 		const anchorNode = window.getSelection().anchorNode;
@@ -98,7 +98,7 @@ export function NoteContents() {
 	if(noteDetailLoaded && noteDetail.blocks) {
 		return (
 			<DragDropProvider onDragEnd={e => console.log(e)}>
-				{noteDetail.blocks.map(block => <NoteBlock key={block.blockId} data={block} enableExpandSelection={enableExpandSelection} />)}
+				{noteDetail.blocks.map(block => <NoteBlock key={block.blockId} data={block} />)}
 			</DragDropProvider>
 		);
 	}

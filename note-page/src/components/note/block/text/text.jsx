@@ -10,12 +10,13 @@ import { useBlockSelectStore } from "stores/note/block/useBlockSelectStore";
  * @param props.order {number}
  * @param props.text {string}
  * @param props.style {React.CSSProperties}
+ * @param props.children {React.JSX.Element}
  * @returns {React.JSX.Element}
  * @constructor
  */
 export function TextBlock(props) {
 
-	const { id, parent, order, text, style } = props;
+	const { id, parent, order, text, style = {}, children } = props;
 
 	const { focusBlock, focus } = useBlockSelectStore();
 
@@ -23,15 +24,17 @@ export function TextBlock(props) {
 
 	const enablePlaceholder = !text && isFocused;
 
+	const enableExpandSelection = useBlockSelectStore(state => state.enableExpandSelection);
+
 	return (
 		<div data-block-id={id}
 		     data-parent={parent}
 		     data-order={order}
 		     className={clsx(styles.TextBlock, enablePlaceholder && styles.TextBlockPlaceholder)}
-		     style={style}
+		     style={Object.assign(style, { userSelect: enableExpandSelection ? 'none' : 'text' })}
 		     onBlur={() => focus(null)}
 		     onClick={() => focus(id)}>
-			{text}
+			{children || text}
 		</div>
 	);
 }

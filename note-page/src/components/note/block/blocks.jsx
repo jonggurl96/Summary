@@ -2,10 +2,12 @@ import { useDraggable }        from "@dnd-kit/react";
 import { imgSrc }              from "api/asset/route/img";
 import clsx                    from "clsx";
 import styles                  from 'components/note/block/blocks.module.css';
+import { Heading }             from "components/note/block/heading/headings";
 import { TextBlock }           from "components/note/block/text/text";
 import React, { useState }     from 'react';
 import { useBlockSelectStore } from "stores/note/block/useBlockSelectStore";
 import { useEditModeStore }    from "stores/note/edit-mode/useEditModeStore";
+import { HEADER_TYPES }        from "vars/variables";
 
 /**
  *
@@ -14,11 +16,7 @@ import { useEditModeStore }    from "stores/note/edit-mode/useEditModeStore";
  */
 export function NoteBlock(props) {
 
-	const {
-		data, enableExpandSelection
-	} = props;
-
-	const BLOCK_TYPE = data.blockType.toUpperCase();
+	const { data } = props;
 
 	const [hoverOnBlock, setHoverOnBlock] = useState(false);
 
@@ -37,6 +35,8 @@ export function NoteBlock(props) {
 
 	const expandSelection = useBlockSelectStore(state => state.expandSelection);
 
+	const enableExpandSelection = useBlockSelectStore(state => state.enableExpandSelection);
+
 	/** @param e {MouseEvent<HTMLDivElement>} */
 	const expandHandler = e => {
 		if(!isSelected && enableExpandSelection) {
@@ -47,7 +47,10 @@ export function NoteBlock(props) {
 	};
 
 	return (
-		<div ref={blockRef} className={styles.NoteBlock} style={{ "--depth": data.depth }} onMouseOver={showHandle} onMouseLeave={() => setHoverOnBlock(false)} onClickCapture={expandHandler}>
+		<div ref={blockRef} style={{ "--depth": data.depth }}
+		     className={clsx(styles.NoteBlock, HEADER_TYPES.includes(data.blockType) && styles.HeaderNoteBlock)}
+		     onMouseOver={showHandle} onMouseLeave={() => setHoverOnBlock(false)} onClickCapture={expandHandler}>
+			
 			{/* 버튼 영역 */}
 			<div className={styles.HandleArea}>
 				<InsertBlockButton visible={hoverOnBlock && editable} />
@@ -56,14 +59,8 @@ export function NoteBlock(props) {
 
 			{/* 블록 영역 */}
 			<div className={styles.BlockWrapper}>
-				{/*{BLOCK_TYPE === "TEXT" && <TextBlock id={id} text={children.toString()} editable={editable} focus={focus} />}*/}
-				{/*{BLOCK_TYPE === "H1" && <H1 editable={editable} focus={focus}>{children}</H1>}*/}
-				{/*{BLOCK_TYPE === "H2" && <H2 editable={editable} focus={focus}>{children}</H2>}*/}
-				{/*{BLOCK_TYPE === "H3" && <H3 editable={editable} focus={focus}>{children}</H3>}*/}
-				{/*{BLOCK_TYPE === "H4" && <H4 editable={editable} focus={focus}>{children}</H4>}*/}
-				{/*{BLOCK_TYPE === "H5" && <H5 editable={editable} focus={focus}>{children}</H5>}*/}
-				{/*{BLOCK_TYPE === "H6" && <H6 editable={editable} focus={focus}>{children}</H6>}*/}
-				<TextBlock id={data.blockId} parent={data.parentId} order={data.order} text={data.content} style={{ userSelect: enableExpandSelection ? 'none' : 'text' }} />
+				{HEADER_TYPES.includes(data.blockType) && <Heading content={data} />}
+				{data.blockType === "TEXT" && <TextBlock id={data.blockId} parent={data.parentId} order={data.order} text={data.content} />}
 				{/* mask */}
 				{isSelected && <div className={styles.BlockMask}></div>}
 			</div>

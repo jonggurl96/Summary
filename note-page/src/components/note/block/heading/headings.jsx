@@ -1,99 +1,25 @@
-import { imgSrc }         from "api/asset/route/img";
-import EditableBlock      from "components/note/block/editable/EditableBlock";
-import styles             from "components/note/block/heading/headings.module.css";
-import { InputTextBlock } from "components/note/block/text/text";
-import { useState }       from "react";
+import styles        from "components/note/block/heading/headings.module.css";
+import { TextBlock } from "components/note/block/text/text";
+import React         from "react";
 
-export function H1({ editable, focus, children }) {
-	return (
-		<HeadingWrapper cnt={1} editable={editable} focus={focus} headingText={children}>
-			<h1 className={styles.Heading}>{children}</h1>
-		</HeadingWrapper>
-	);
-}
 
-export function H2({ editable, focus, children }) {
-	return (
-		<HeadingWrapper cnt={2} editable={editable} focus={focus} headingText={children}>
-			<h2 className={styles.Heading}>{children}</h2>
-		</HeadingWrapper>
-	);
-}
-
-export function H3({ editable, focus, children }) {
-	return (
-		<HeadingWrapper cnt={3} editable={editable} focus={focus} headingText={children}>
-			<h3 className={styles.Heading}>{children}</h3>
-		</HeadingWrapper>
-	);
-}
-
-export function H4({ editable, focus, children }) {
-	return (
-		<HeadingWrapper cnt={4} editable={editable} focus={focus} headingText={children}>
-			<h4 className={styles.Heading}>{children}</h4>
-		</HeadingWrapper>
-	);
-}
-
-export function H5({ editable, focus, children }) {
-	return (
-		<HeadingWrapper cnt={5} editable={editable} focus={focus} headingText={children}>
-			<h5 className={styles.Heading}>{children}</h5>
-		</HeadingWrapper>
-	);
-}
-
-export function H6({ editable, focus, children }) {
-	return (
-		<HeadingWrapper cnt={6} editable={editable} focus={focus} headingText={children}>
-			<h6 className={styles.Heading}>{children}</h6>
-		</HeadingWrapper>
-	);
-}
-
-function HeadingWrapper({ children }) {
-
-	const [folded, setFolded] = useState(false);
-
+export function Heading({ content }) {
 	return (
 		<div className={styles.HeadingWrapper}>
-			<div className={styles.HeadingIconWrapper} onClick={() => setFolded(!folded)}>
-				<div className={styles.HeadingIcon} style={{
-					backgroundImage: `url(${imgSrc("/arrows/accordion_arrow.svg")})`,
-					transform      : folded ? "rotateX(0deg)" : "rotateX(180deg)"
-				}}></div>
-			</div>
 			<div className={styles.HeadingContentWrapper}>
-				<div className={styles.HeadingTagWrapper}>{children}</div>
+				<div className={styles.HeadingTagWrapper}>
+					<TextBlock id={content.blockId} parent={content.parentId} order={content.order}>
+						<>
+							{content.blockType === "H1" && <h1 className={styles.Heading}>{content.content}</h1>}
+							{content.blockType === "H2" && <h2 className={styles.Heading}>{content.content}</h2>}
+							{content.blockType === "H3" && <h3 className={styles.Heading}>{content.content}</h3>}
+							{content.blockType === "H4" && <h4 className={styles.Heading}>{content.content}</h4>}
+							{content.blockType === "H5" && <h5 className={styles.Heading}>{content.content}</h5>}
+							{content.blockType === "H6" && <h6 className={styles.Heading}>{content.content}</h6>}
+						</>
+					</TextBlock>
+				</div>
 			</div>
 		</div>
-	);
-}
-
-function _HeadingWrapper({ cnt, editable, focus, headingText, children }) {
-
-	const [folded, setFolded] = useState(false);
-
-	const initialText = `${'#'.repeat(cnt)} ${headingText}`;
-
-	const [textVal, setTextVal] = useState(initialText);
-
-	return (
-		<EditableBlock editable={editable && focus}
-		               editorBlock={<InputTextBlock id={initialText} editable={editable} textVal={textVal} setTextVal={setTextVal} />}
-		               viewerBlock={(
-			               <div className={styles.HeadingWrapper}>
-											<div className={styles.HeadingIconWrapper} onClick={() => setFolded(!folded)}>
-												<div className={styles.HeadingIcon} style={{
-													backgroundImage: `url(${imgSrc("/arrows/accordion_arrow.svg")})`,
-													transform      : folded ? "rotateX(0deg)" : "rotateX(180deg)"
-												}}></div>
-											</div>
-											<div className={styles.HeadingContentWrapper}>
-												<div className={styles.HeadingTagWrapper}>{children}</div>
-											</div>
-										</div>
-		               )} />
 	);
 }
