@@ -54,6 +54,7 @@
 	background-color: transparent;
 	border-radius: 0;
 	cursor: pointer;
+	position: relative;
 }
 
 .Toc__header_link_dot {

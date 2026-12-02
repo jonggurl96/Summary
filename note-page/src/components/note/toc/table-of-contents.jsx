@@ -38,15 +38,22 @@ export function Toc() {
 							</div>
 
 							<div className={styles.Toc__header_link_area} onClick={() => linkToBlock(blockId)}>
-								{/* header level link */}
-								<span className={styles.Toc__header_link}>{content}</span>
+								{noteDetailLoading ? (
+									<div className="skeleton"></div>
+								) : (
+									<>
+										{/* header level link */}
+										<span className={styles.Toc__header_link}>{content}</span>
 
-								<div className={styles.Toc__header_link_dot}></div>
+										<div className={styles.Toc__header_link_dot}></div>
 
-								{/* 공백 */}
-								<div className={styles.Toc__header_item_end}>
-									Line.{order}
-								</div>
+										{/* 공백 */}
+										<div className={styles.Toc__header_item_end}>
+											Line.{order}
+										</div>
+									</>
+								)}
+
 							</div>
 
 						</div>
