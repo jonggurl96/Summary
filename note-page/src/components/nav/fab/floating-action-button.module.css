@@ -1,0 +1,35 @@
+.Fab__inactive {
+	--br: 50%;
+	--fab-w: 32px;
+
+	border-radius: var(--br);
+	width: var(--fab-w);
+	aspect-ratio: 1;
+	position: fixed;
+	bottom: 1rem;
+	right: 1rem;
+	background-color: var(--button-color);
+	color: var(--button-text);
+	cursor: pointer;
+	background-position: center;
+	background-size: calc(var(--fab-w) - 4px);
+	background-repeat: no-repeat;
+}
+
+.Fab__inactive:hover {
+	background-color: var(--button-hover);
+}
+
+.Fab__active {
+	position: fixed;
+	bottom: 1rem;
+	right: 1rem;
+
+	background-color: var(--background);
+	border: 2px solid var(--accent-color);
+	box-shadow: var(--shadow-lg);
+
+	width: 300px;
+	min-height: 450px;
+	max-height: 600px;
+}

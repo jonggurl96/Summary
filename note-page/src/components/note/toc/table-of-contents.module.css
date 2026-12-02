@@ -4,9 +4,6 @@
 }
 
 .Toc__container {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-end;
 	width: 100%;
 	background-color: transparent;
 }
@@ -18,6 +15,10 @@
 	align-items: flex-end;
 	border-radius: 0;
 	padding: 5px 8px;
+}
+
+.Toc___wrapper_scroll_header {
+	border-left: 1px solid var(--accent-color);
 }
 
 .Toc__contents {

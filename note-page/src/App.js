@@ -1,23 +1,26 @@
 import './App.css';
-import { imgSrc }                                   from "api/asset/route/img";
-import Accordion                                    from "components/accordion/Accordion";
-import { ErrorIconMessage }                         from "components/message/with-icon";
-import { NoteContents }                             from "components/note/contents/contents";
-import { NoteMetadata }                             from "components/note/meta/note-meta";
-import { Toc }                                      from "components/note/toc/table-of-contents";
-import AppContainer                                 from "components/template/container/AppContainer";
-import AppFooter                                    from "components/template/footer/AppFooter";
-import AppHeader                                    from "components/template/header/AppHeader";
-import AppLeftSide                                  from "components/template/side/AppLeftSide";
-import AppRightSide                                 from "components/template/side/AppRightSide";
-import { Tree }                                     from "components/tree/Tree";
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useBlockCommandStore }                     from "stores/note/block/useBlockCommandStore";
-import { useBlockSelectStore }                      from "stores/note/block/useBlockSelectStore";
-import { useNoteDetailStore }                       from "stores/note/detail/useNoteDetailStore";
-import { useEditModeStore }                         from "stores/note/edit-mode/useEditModeStore";
-import { useDirectoryStore }                        from "stores/note/path/useDirectoryStore";
-import { useCommonStore }                           from "stores/useCommonStore";
+import { imgSrc }                                            from "api/asset/route/img";
+import Accordion                                             from "components/accordion/Accordion";
+import { ErrorIconMessage }                                  from "components/message/with-icon";
+import { Fab }                                               from "components/nav/fab/floating-action-button";
+import { NoteContents }                                      from "components/note/contents/contents";
+import { NoteMetadata }                                      from "components/note/meta/note-meta";
+import { Toc }                                               from "components/note/toc/table-of-contents";
+import AppContainer                                          from "components/template/container/AppContainer";
+import AppFooter                                             from "components/template/footer/AppFooter";
+import AppHeader                                             from "components/template/header/AppHeader";
+import AppLeftSide                                           from "components/template/side/AppLeftSide";
+import AppRightSide                                          from "components/template/side/AppRightSide";
+import { Tree }                                              from "components/tree/Tree";
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useScrollHeaderStore }                              from "stores/note/block/header/useScrollHeaderStore";
+import { useBlockCommandStore }                              from "stores/note/block/useBlockCommandStore";
+import { useBlockSelectStore }                               from "stores/note/block/useBlockSelectStore";
+import { useNoteDetailStore }                                from "stores/note/detail/useNoteDetailStore";
+import { useEditModeStore }                                  from "stores/note/edit-mode/useEditModeStore";
+import { useDirectoryStore }                                 from "stores/note/path/useDirectoryStore";
+import { useCommonStore }                                    from "stores/useCommonStore";
+import { HEADER_TYPES }                                      from "vars/variables";
 
 const SLIDE_LEFT_BUTTON_IMG_SRC = imgSrc("/arrows/first_arrow.svg");
 
@@ -45,6 +48,11 @@ export default function App() {
 		data     : noteDetail,
 		fetchData: loadNoteDetail
 	} = useCommonStore(useNoteDetailStore);
+
+	const headerBlockIds = useMemo(() => {
+		const headerBlocks = noteDetail.blocks.filter(block => HEADER_TYPES.includes(block.blockType));
+		return headerBlocks.sort((a, b) => a.order - b.order).map(block => block.blockId);
+	}, [noteDetail]);
 
 	useEffect(() => {
 		loadNoteDetail(manual);
@@ -127,10 +135,23 @@ export default function App() {
 		};
 	}, [selectionChangeHandler]);
 
+	const setScrollBlockId = useScrollHeaderStore(state => state.setScrollBlockId);
+
+	// div.below-header scroll handler
+	const belowHeaderScrollHandler = useCallback(() => {
+		const foundIndex = headerBlockIds.findLastIndex(blockId => {
+			const headerEl = document.querySelector(`[data-block-id="${blockId}"]`);
+			const headerTop = headerEl.getBoundingClientRect().top;
+			return headerTop < 120;
+		});
+
+		setScrollBlockId(headerBlockIds[foundIndex === -1 ? 0 : foundIndex]);
+	}, [headerBlockIds, setScrollBlockId]);
+
 	return (
 		<AppContainer>
 			<AppHeader />
-			<div className="below-header">
+			<div className="below-header" onScroll={belowHeaderScrollHandler}>
 				<main className="app-main">
 
 					{/* 왼쪽 폴더 메뉴 영역 */}
@@ -199,14 +220,14 @@ export default function App() {
 						<Accordion title="Metadata">
 							<NoteMetadata />
 						</Accordion>
-						<Accordion title="Table of Contents.">
-							<Toc />
-						</Accordion>
 					</AppRightSide>
 
 				</main>
 				<AppFooter>footer</AppFooter>
 			</div>
+			<Fab>
+				<Toc />
+			</Fab>
 		</AppContainer>
 	);
 }
