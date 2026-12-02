@@ -41,7 +41,7 @@
 }
 
 .app-left-slide-body {
-	background-color: var(background);
+	background-color: var(--background);
 	height: stretch;
 	padding: 10px;
 }
@@ -61,6 +61,7 @@
 .app-content-body {
 	width: 80%;
 	max-width: 50vw;
+	height: stretch;
 	background-color: transparent;
 }
 
@@ -157,6 +158,8 @@
 	flex: 1;
 	background-color: var(--surface);
 	height: stretch;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
 }
 
 .note-content-side {

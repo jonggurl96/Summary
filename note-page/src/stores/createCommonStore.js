@@ -5,14 +5,16 @@ import { create } from 'zustand';
  * fetch function과 dispatch function들을 파라미터로, 공통 타입 store 제공
  * @template T fetchData 파라미터 타입
  * @template R data 타입
- * @param fetchFunction {function(T): Promise<R>}
- * @param [dispatchFunction = {}] {Object<string, function(set, get): function(*): *>}
+ * @param props
+ * @param props.fetchFunction {function(T): Promise<R>}
+ * @param [props.dispatchFunction = {}] {Object<string, function(set, get): function(*): *>}
+ * @param [props.defaultData = undefined] {R}
  * @returns {ZustandStore<T, R>}
  */
-export const createCommonStore = (fetchFunction, dispatchFunction = {}) => create((set, get) => ({
+export const createCommonStore = ({ fetchFunction, dispatchFunction = {}, defaultData = undefined }) => create((set, get) => ({
 	/** @type {ZustandApiStatus} */
 	status   : 'idle',
-	data     : undefined,
+	data     : defaultData,
 	error    : null,
 	isIdle   : () => get().status === "idle",
 	isLoading: () => get().status === "pending",
@@ -22,7 +24,7 @@ export const createCommonStore = (fetchFunction, dispatchFunction = {}) => creat
 		if(get().status === 'pending') return;
 
 		// 로딩중으로 변경
-		set({ status: 'pending', data: undefined, error: null });
+		set({ status: 'pending', data: defaultData, error: null });
 
 		try {
 			fetchFunction(params).then(data => {

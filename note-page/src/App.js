@@ -4,6 +4,7 @@ import Accordion                                    from "components/accordion/A
 import { ErrorIconMessage }                         from "components/message/with-icon";
 import { NoteContents }                             from "components/note/contents/contents";
 import { NoteMetadata }                             from "components/note/meta/note-meta";
+import { Toc }                                      from "components/note/toc/table-of-contents";
 import AppContainer                                 from "components/template/container/AppContainer";
 import AppFooter                                    from "components/template/footer/AppFooter";
 import AppHeader                                    from "components/template/header/AppHeader";
@@ -41,10 +42,7 @@ export default function App() {
 	const [manual, setManual] = useState(MANUAL_ID);
 
 	const {
-		isLoading: noteDetailLoading,
-		isLoaded : noteDetailLoaded,
 		data     : noteDetail,
-		error    : loadNoteDetailError,
 		fetchData: loadNoteDetail
 	} = useCommonStore(useNoteDetailStore);
 
@@ -86,16 +84,12 @@ export default function App() {
 		dispatchEditMode({ ...editMode, selected: modeId });
 	};
 
-	/** @type {useState<NoteDetail>} */
-	const [noteData, setNoteData] = useState(null);
-
 	useEffect(() => {
-		if(!noteData && noteDetail) {
-			setNoteData(noteDetail);
+		if(noteDetail) {
 			setMaximumOrder(noteDetail.blocks.length);
 		}
 
-	}, [noteData, noteDetail, setMaximumOrder]);
+	}, [noteDetail, setMaximumOrder]);
 
 	const {
 		isIdle   : commandLoadIdle,
@@ -194,7 +188,7 @@ export default function App() {
 									<div className="note-content-surface"></div>
 									<div className="note-content-side"></div>
 								</div>
-								<NoteContents noteData={noteData} />
+								<NoteContents />
 							</div>
 
 						</div>
@@ -202,10 +196,12 @@ export default function App() {
 
 					{/* 오른쪽 메타데이터 영역 */}
 					<AppRightSide>
-						<Accordion title="메타데이터">
+						<Accordion title="Metadata">
 							<NoteMetadata />
 						</Accordion>
-						<Accordion title="목차"></Accordion>
+						<Accordion title="Table of Contents.">
+							<Toc />
+						</Accordion>
 					</AppRightSide>
 
 				</main>

@@ -5,16 +5,12 @@ import { useBlockSelectStore }        from "stores/note/block/useBlockSelectStor
 import { useNoteDetailStore }         from "stores/note/detail/useNoteDetailStore";
 import { useCommonStore }             from "stores/useCommonStore";
 
-/**
- *
- * @param props
- * @param props.noteData {NoteDetail}
- */
-export function NoteContents({ noteData }) {
+export function NoteContents() {
 
 	const {
 		isLoading: noteDetailLoading,
 		isLoaded : noteDetailLoaded,
+		data     : noteDetail,
 		error    : loadNoteDetailError,
 	} = useCommonStore(useNoteDetailStore);
 
@@ -83,8 +79,8 @@ export function NoteContents({ noteData }) {
 		}
 	};
 
-	/** @param e {KeyboardEvent<HTMLDivElement>} */
-	const keyUpHandler = e => {
+	/** @param _e {KeyboardEvent<HTMLDivElement>} */
+	const keyUpHandler = _e => {
 		setEnableExpandSelection(false);
 	};
 
@@ -97,12 +93,12 @@ export function NoteContents({ noteData }) {
 		};
 	}, [keydownHandler]);
 
-	if(noteDetailLoading || !noteData) return <span>로딩중</span>;
+	if(noteDetailLoading || !noteDetail.blocks) return <span>로딩중</span>;
 	if(loadNoteDetailError) return <span>에러</span>;
-	if(noteDetailLoaded && noteData) {
+	if(noteDetailLoaded && noteDetail.blocks) {
 		return (
 			<DragDropProvider onDragEnd={e => console.log(e)}>
-				{noteData.blocks.map(block => <NoteBlock key={block.blockId} data={block} enableExpandSelection={enableExpandSelection} />)}
+				{noteDetail.blocks.map(block => <NoteBlock key={block.blockId} data={block} enableExpandSelection={enableExpandSelection} />)}
 			</DragDropProvider>
 		);
 	}

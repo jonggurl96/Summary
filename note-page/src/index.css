@@ -5,6 +5,8 @@
 	font-family: "Pretendard Variable", "Pretendard GOV", source-code-pro, -apple-system, sans-serif;
 	--default-font-size: 12px;
 	--font-size: var(--default-font-size);
+	--font-size-small: 10px;
+	--font-size-tiny: 8px;
 	font-size: var(--font-size);
 	--line-height-pad: 2;
 	--tab-size: 4;
