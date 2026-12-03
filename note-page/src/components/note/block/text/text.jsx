@@ -4,13 +4,13 @@ import { useBlockSelectStore } from "stores/note/block/useBlockSelectStore";
 
 /**
  *
- * @param param0
- * @param param0.id {string}
+ * @param props
+ * @param props.id {string}
  * @param [props.parent] {string}
- * @param param0.order {number}
- * @param param0.text {string}
- * @param param0.style {React.CSSProperties}
- * @param param0.children {React.JSX.Element}
+ * @param props.order {number}
+ * @param props.text {string}
+ * @param props.style {React.CSSProperties}
+ * @param props.children {React.JSX.Element}
  * @returns {React.JSX.Element}
  * @constructor
  */

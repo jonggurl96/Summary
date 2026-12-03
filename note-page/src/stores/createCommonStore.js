@@ -7,8 +7,8 @@ import { create } from 'zustand';
  * @template R data 타입
  * @param param0
  * @param param0.fetchFunction {function(T): Promise<R>}
- * @param [props.dispatchFunction = {}] {Object<string, function(set, get): function(*): *>}
- * @param [props.defaultData = undefined] {R}
+ * @param [param0.dispatchFunction = {}] {Object<string, function(set, get): function(*): *>}
+ * @param [param0.defaultData = undefined] {R}
  * @returns {ZustandStore<T, R>}
  */
 export const createCommonStore = ({ fetchFunction, dispatchFunction = {}, defaultData = undefined }) => create((set, get) => ({
