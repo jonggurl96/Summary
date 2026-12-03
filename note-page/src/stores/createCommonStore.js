@@ -5,8 +5,8 @@ import { create } from 'zustand';
  * fetch function과 dispatch function들을 파라미터로, 공통 타입 store 제공
  * @template T fetchData 파라미터 타입
  * @template R data 타입
- * @param props
- * @param props.fetchFunction {function(T): Promise<R>}
+ * @param param0
+ * @param param0.fetchFunction {function(T): Promise<R>}
  * @param [props.dispatchFunction = {}] {Object<string, function(set, get): function(*): *>}
  * @param [props.defaultData = undefined] {R}
  * @returns {ZustandStore<T, R>}

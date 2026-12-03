@@ -4,7 +4,7 @@ import styles              from './floating-action-button.module.css';
 
 /**
  *
- * @param props
+ * @param param0
  * @param [props.borderRadius = "50%"] {string|number}
  * @param [props.size = 32] {string|number}
  * @param [props.children] {JSX.Element}

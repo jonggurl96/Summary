@@ -99,15 +99,11 @@ export default function App() {
 
 	}, [noteDetail, setMaximumOrder]);
 
-	const {
-		isIdle   : commandLoadIdle,
-		isLoading: commandLoading,
-		isLoaded : commandLoaded,
-		error    : commandLoadError,
-		data     : blockCommands
-	} = useCommonStore(useBlockCommandStore);
+	const loadBlockCommands = useBlockCommandStore(state => state.fetchData);
 
-	const findCommand = useBlockCommandStore(state => state.findCommand);
+	useEffect(() => {
+		loadBlockCommands();
+	}, [loadBlockCommands]);
 
 	const focus = useBlockSelectStore(state => state.focus);
 

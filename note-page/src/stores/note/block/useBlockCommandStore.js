@@ -5,7 +5,8 @@ import { createCommonStore }    from "stores/createCommonStore";
 export const useBlockCommandStore = createCommonStore({
 	fetchFunction   : getNoteBlockCommands,
 	dispatchFunction: {
-		/** @returns {function(BlockTypes): BlockCommand} */
-		findCommand: (_set, get) => blockType => get().data.find(command => command.blockType === blockType)
-	}
+		findCommand       : (_set, get) => blockType => get().data.find(command => command.blockType === blockType),
+		findShortcutSample: (_set, get) => blockType => get().data.find(command => command.blockType === blockType)?.shortcutSample || '',
+	},
+	defaultData     : [],
 });

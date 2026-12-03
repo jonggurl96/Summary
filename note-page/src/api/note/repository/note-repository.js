@@ -1273,7 +1273,7 @@ export async function getTestNoteBlockCommands() {
 		blockType      : 'text'.toUpperCase(),
 		typeDescription: '일반 텍스트',
 		shortcut       : '',
-		shortcutSample : '',
+		shortcutSample : 'Abc',
 		commandEn      : '',
 		commandKr      : ''
 	}, {

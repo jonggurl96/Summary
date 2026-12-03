@@ -4,9 +4,9 @@ import React, { useRef, useState } from 'react';
 import styles                      from "./table.module.css";
 
 /**
- * @param props
- * @param props.style {React.CSSProperties}
- * @param props.children {string}
+ * @param param0
+ * @param param0.style {React.CSSProperties}
+ * @param param0.children {string}
  */
 export function TableTr({ style, children }) {
 	return <div className={styles.Tr} style={style}>{children}</div>;
@@ -17,11 +17,11 @@ export function TableTh({ style, children }) {
 }
 
 /**
- * @param props
- * @param props.autoNewline {boolean}
- * @param props.style {React.CSSProperties}
- * @param props.loading {boolean}
- * @param props.children {string|number}
+ * @param param0
+ * @param param0.autoNewline {boolean}
+ * @param param0.style {React.CSSProperties}
+ * @param param0.loading {boolean}
+ * @param param0.children {string|number}
  */
 export function TableTd({ autoNewline, style, loading, children }) {
 	return (
@@ -54,7 +54,7 @@ export function CaptionTable({ caption, contentError, children }) {
 			) : (
 				<div ref={tableRef} className={styles.Table} onMouseOver={showCaption} onMouseLeave={hideCaption}>{children}</div>
 			)}
-				{captionInfo.show && <div className={styles.TableCaption}><span>{caption}</span></div>}
+			{captionInfo.show && <div className={styles.TableCaption}><span>{caption}</span></div>}
 		</>
 	);
 }
