@@ -1,17 +1,17 @@
-import { useDraggable }                       from "@dnd-kit/react";
-import { imgSrc }                             from "api/asset/route/img";
-import clsx                                   from "clsx";
-import styles                                 from 'components/note/block/blocks.module.css';
-import { Heading }                            from "components/note/block/heading/headings";
-import { TextBlock }                          from "components/note/block/text/text";
-import { motion }                             from "framer-motion";
-import React, { useEffect, useRef, useState } from 'react';
-import { createPortal }                       from "react-dom";
-import { useBlockCommandStore }               from "stores/note/block/useBlockCommandStore";
-import { useBlockSelectStore }                from "stores/note/block/useBlockSelectStore";
-import { useEditModeStore }                   from "stores/note/edit-mode/useEditModeStore";
-import { useCommonStore }                     from "stores/useCommonStore";
-import { HEADER_TYPES }                       from "vars/variables";
+import { useDraggable }            from "@dnd-kit/react";
+import { imgSrc }                  from "api/asset/route/img";
+import clsx                        from "clsx";
+import styles                      from 'components/note/block/blocks.module.css';
+import { Heading }                 from "components/note/block/heading/headings";
+import { TextBlock }               from "components/note/block/text/text";
+import { AnimatePresence, motion } from "framer-motion";
+import React, { useRef, useState } from 'react';
+import { createPortal }            from "react-dom";
+import { useBlockCommandStore }    from "stores/note/block/useBlockCommandStore";
+import { useBlockSelectStore }     from "stores/note/block/useBlockSelectStore";
+import { useEditModeStore }        from "stores/note/edit-mode/useEditModeStore";
+import { useCommonStore }          from "stores/useCommonStore";
+import { HEADER_TYPES }            from "vars/variables";
 
 /**
  *
@@ -95,29 +95,29 @@ function ShortcutBadge({ commandType, shortcut }) {
 
 	const { data: commands } = useCommonStore(useBlockCommandStore);
 
-	useEffect(() => {
-		if(!clicked) return;
-		createPortal(
-			<motion.div className={styles.Blocks__change_type_dropdown}
-			            initial={{ height: 0 }}
-			            animate={{ height: "auto" }}
-			            exit={{ height: 0 }}
-			            transition={{ duration: 0.2 }}>
-				<ul className={styles.Blocks__change_type_dropdown__inner}>
-					{commands.map((command) => (
-						<li key={command.blockType} className={clsx(styles.Blocks__change_type_dropdown__inner_li, commandType === command.blockType && styles.Blocks__change_type_dropdown__inner_active)}>
-							{command.typeDescription}
-						</li>
-					))}
-				</ul>
-			</motion.div>,
-			document.body
-		);
-	}, [clicked]);
-
 	return (
-		<div ref={ref} className={styles.ShortcutSampleBadge} onClick={() => setClicked(true)}>
+		<div ref={ref} className={styles.ShortcutSampleBadge} onClick={() => setClicked(!clicked)}>
 			{shortcut}
+			{createPortal(
+				<AnimatePresence>
+					{clicked && (
+						<motion.div className={styles.Blocks__change_type_dropdown}
+						            initial={{ height: 0 }}
+						            animate={{ height: "auto" }}
+						            exit={{ height: 0 }}
+						            transition={{ duration: 0.2 }}>
+							<ul className={styles.Blocks__change_type_dropdown__inner}>
+								{commands.map((command) => (
+									<li key={command.blockType} className={clsx(styles.Blocks__change_type_dropdown__inner_li, commandType === command.blockType && styles.Blocks__change_type_dropdown__inner_active)}>
+										{command.typeDescription}
+									</li>
+								))}
+							</ul>
+						</motion.div>
+					)}
+				</AnimatePresence>,
+				document.body
+			)}
 		</div>
 	);
 }
